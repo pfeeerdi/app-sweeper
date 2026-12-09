@@ -79,7 +79,9 @@ final class ScannerTests: XCTestCase {
         let found = LeftoverScanner(userLibrary: user, systemLibrary: system).scan(app)
         XCTAssertEqual(found.first?.reason, .app)
         XCTAssertEqual(found.first?.url, app.url)
-        let paths = Set(found.dropFirst().map { $0.url.path.replacingOccurrences(of: root.path + "/", with: "") })
+        // The scanner lists /private/var/… where the temporary folder is /var/…: compare resolved paths
+        let prefix = root.resolvingSymlinksInPath().path + "/"
+        let paths = Set(found.dropFirst().map { $0.url.resolvingSymlinksInPath().path.replacingOccurrences(of: prefix, with: "") })
         XCTAssertEqual(paths, Set(expected))
         let byName = found.filter { $0.reason == .name }.map { $0.url.lastPathComponent }
         XCTAssertEqual(Set(byName), ["Granola"])
