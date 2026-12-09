@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test
+        run: swift test
+      - name: Build app (ad hoc signed)
+        run: scripts/build-app.sh 0.0.0-ci ${{ github.run_number }}
+      - name: Zip
+        run: ditto -c -k --keepParent "build/App Sweeper.app" App-Sweeper-ci.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: App-Sweeper-ci
+          path: App-Sweeper-ci.zip
+          retention-days: 7
