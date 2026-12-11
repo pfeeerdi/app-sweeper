@@ -7,11 +7,21 @@ Drop an app on the window (or on the Dock icon), check the list, click **Move to
 Nothing is touched before that click, and everything goes to the Trash, so you can put it back
 until you empty it.
 
+![App Sweeper listing the leftovers of an app](docs/screenshot.png)
+
 ## Install
+
+With [Homebrew](https://brew.sh):
 
 ```bash
 brew install --cask pfeeerdi/tap/app-sweeper
 ```
+
+Or download the [latest release](https://github.com/pfeeerdi/app-sweeper/releases/latest), unzip it
+and move **App Sweeper** to your Applications folder.
+
+Needs macOS 13 or later, runs on Apple silicon and Intel. The app is signed with a Developer ID
+and notarized by Apple. It is free and open source (MIT).
 
 ## What it finds
 
